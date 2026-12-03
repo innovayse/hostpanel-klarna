@@ -106,6 +106,20 @@ Tested against vendor test environment: not yet.
 The unit tests run the plugin against a local stub of the Klarna API. Before the first live use, run through the
 assumptions listed above and in the operator guide on a Klarna test account.
 
+## Brand assets
+
+The Klarna name and logo belong to Klarna Bank AB and are used here only to identify the service this plugin connects to;
+they are not licensed under this repository's license. The icon, the cover and the screenshots show the official Klarna
+payment badge, unaltered: the file Klarna publishes on its own asset host for checkout pages
+(`https://x.klarnacdn.net/payment-method/assets/badges/generic/klarna.svg`), which Klarna's partner documentation offers as
+"the collection of Klarna logos provided here for building the checkout page"
+(`https://docs.klarna.com/resources/marketing-tools/global-marketing-assets/brand-guidelines/`, brand portal
+`https://brand.klarna.com/`). The icon is that file with only `role="img"` added to the root. The design sources in
+`design/` use its path data character for character inside a group whose `transform` only sets position and size, and the
+cover and the screenshots in `screenshots/` are rendered from them at 1600 by 1000. `BrandAssetsTests` pins the path data.
+The Klarna brand portal itself is a script-driven page that cannot be downloaded from automatically, so the badge was
+taken from the asset host above.
+
 ## Development
 
 Rules for changing this repository are in [rules/](rules/README.md). Build and test in a container with the
